@@ -101,6 +101,7 @@ class AbtractPaginatorTest extends TestCase
         $options = $paginator->getOptions();
         $options['page'] = 8;
 
+        $this->assertSame(8, $options['page']);
         $this->assertSame(1, $paginator->getOptions()['page']);
     }
 
@@ -572,12 +573,7 @@ class AbtractPaginatorTest extends TestCase
         $paginator = $this->createPaginator($this->getDefaultOptions($page, $maxPerPage, $iterator));
         $expectedCount = \count($iterator);
 
-        $count = 0;
-        foreach ($paginator as $result) {
-            ++$count;
-        }
-
-        $this->assertSame($expectedCount, $count);
+        $this->assertSame($expectedCount, iterator_count($paginator));
     }
 
     public function testIsInitializedTrue(): void
