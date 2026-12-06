@@ -15,6 +15,7 @@ namespace Ecommit\Paginator\Tests;
 
 use Ecommit\Paginator\AbstractPaginator;
 use Ecommit\Paginator\Tests\Paginator\TestPaginator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 
@@ -25,9 +26,7 @@ class AbtractPaginatorTest extends TestCase
 {
     use BuildArrayIteratorTrait;
 
-    /**
-     * @dataProvider getTestBadPageOptionProvider
-     */
+    #[DataProvider('getTestBadPageOptionProvider')]
     public function testBadPageOption(mixed $page, int $expectedPage): void
     {
         $options = $this->getDefaultOptions();
@@ -179,10 +178,9 @@ class AbtractPaginatorTest extends TestCase
     }
 
     /**
-     * @dataProvider getTestGetFirstIndiceProvider
-     *
      * @param \ArrayIterator<int|string, mixed> $iterator
      */
+    #[DataProvider('getTestGetFirstIndiceProvider')]
     public function testGetFirstIndice(mixed $page, int $maxPerPage, \ArrayIterator $iterator, int $expectedResult): void
     {
         $paginator = $this->createPaginator($this->getDefaultOptions($page, $maxPerPage, $iterator));
@@ -216,10 +214,9 @@ class AbtractPaginatorTest extends TestCase
     }
 
     /**
-     * @dataProvider getTestGetLastIndiceProvider
-     *
      * @param \ArrayIterator<int|string, mixed> $iterator
      */
+    #[DataProvider('getTestGetLastIndiceProvider')]
     public function testGetLastIndice(mixed $page, int $maxPerPage, \ArrayIterator $iterator, int $expectedResult): void
     {
         $paginator = $this->createPaginator($this->getDefaultOptions($page, $maxPerPage, $iterator));
@@ -253,10 +250,9 @@ class AbtractPaginatorTest extends TestCase
     }
 
     /**
-     * @dataProvider getTestGetFirstPageProvider
-     *
      * @param \ArrayIterator<int|string, mixed> $iterator
      */
+    #[DataProvider('getTestGetFirstPageProvider')]
     public function testGetFirstPage(mixed $page, int $maxPerPage, \ArrayIterator $iterator, int $expectedResult): void
     {
         $paginator = $this->createPaginator($this->getDefaultOptions($page, $maxPerPage, $iterator));
@@ -290,10 +286,9 @@ class AbtractPaginatorTest extends TestCase
     }
 
     /**
-     * @dataProvider getTestGetPreviousPageProvider
-     *
      * @param \ArrayIterator<int|string, mixed> $iterator
      */
+    #[DataProvider('getTestGetPreviousPageProvider')]
     public function testGetPreviousPage(mixed $page, int $maxPerPage, \ArrayIterator $iterator, ?int $expectedResult): void
     {
         $paginator = $this->createPaginator($this->getDefaultOptions($page, $maxPerPage, $iterator));
@@ -327,10 +322,9 @@ class AbtractPaginatorTest extends TestCase
     }
 
     /**
-     * @dataProvider getTestGetPageProvider
-     *
      * @param \ArrayIterator<int|string, mixed> $iterator
      */
+    #[DataProvider('getTestGetPageProvider')]
     public function testGetPage(mixed $page, int $maxPerPage, \ArrayIterator $iterator, int $expectedResult): void
     {
         $paginator = $this->createPaginator($this->getDefaultOptions($page, $maxPerPage, $iterator));
@@ -354,10 +348,9 @@ class AbtractPaginatorTest extends TestCase
     }
 
     /**
-     * @dataProvider getTestPageExistsProdiver
-     *
      * @param \ArrayIterator<int|string, mixed> $iterator
      */
+    #[DataProvider('getTestPageExistsProdiver')]
     public function testPageExists(mixed $page, int $maxPerPage, \ArrayIterator $iterator, bool $expectedResult): void
     {
         $paginator = $this->createPaginator($this->getDefaultOptions($page, $maxPerPage, $iterator));
@@ -381,10 +374,9 @@ class AbtractPaginatorTest extends TestCase
     }
 
     /**
-     * @dataProvider getTestGetNextPageProvider
-     *
      * @param \ArrayIterator<int|string, mixed> $iterator
      */
+    #[DataProvider('getTestGetNextPageProvider')]
     public function testGetNextPage(mixed $page, int $maxPerPage, \ArrayIterator $iterator, ?int $expectedResult): void
     {
         $paginator = $this->createPaginator($this->getDefaultOptions($page, $maxPerPage, $iterator));
@@ -418,10 +410,9 @@ class AbtractPaginatorTest extends TestCase
     }
 
     /**
-     * @dataProvider getTestGetLastPageProvider
-     *
      * @param \ArrayIterator<int|string, mixed> $iterator
      */
+    #[DataProvider('getTestGetLastPageProvider')]
     public function testGetLastPage(mixed $page, int $maxPerPage, \ArrayIterator $iterator, int $expectedResult): void
     {
         $paginator = $this->createPaginator($this->getDefaultOptions($page, $maxPerPage, $iterator));
@@ -455,10 +446,9 @@ class AbtractPaginatorTest extends TestCase
     }
 
     /**
-     * @dataProvider getTestIsFirstPageProvider
-     *
      * @param \ArrayIterator<int|string, mixed> $iterator
      */
+    #[DataProvider('getTestIsFirstPageProvider')]
     public function testIsFirstPage(mixed $page, int $maxPerPage, \ArrayIterator $iterator, bool $expectedResult): void
     {
         $paginator = $this->createPaginator($this->getDefaultOptions($page, $maxPerPage, $iterator));
@@ -492,10 +482,9 @@ class AbtractPaginatorTest extends TestCase
     }
 
     /**
-     * @dataProvider getTestIsLastPageProvider
-     *
      * @param \ArrayIterator<int|string, mixed> $iterator
      */
+    #[DataProvider('getTestIsLastPageProvider')]
     public function testIsLastPage(mixed $page, int $maxPerPage, \ArrayIterator $iterator, bool $expectedResult): void
     {
         $paginator = $this->createPaginator($this->getDefaultOptions($page, $maxPerPage, $iterator));
@@ -537,10 +526,9 @@ class AbtractPaginatorTest extends TestCase
     }
 
     /**
-     * @dataProvider getTestGetIteratorProvider
-     *
      * @param \ArrayIterator<int|string, mixed> $iterator
      */
+    #[DataProvider('getTestGetIteratorProvider')]
     public function testGetIterator(mixed $page, int $maxPerPage, \ArrayIterator $iterator): void
     {
         $paginator = $this->createPaginator($this->getDefaultOptions($page, $maxPerPage, $iterator));
@@ -564,10 +552,9 @@ class AbtractPaginatorTest extends TestCase
     }
 
     /**
-     * @dataProvider getTestGetIteratorProvider
-     *
      * @param \ArrayIterator<int|string, mixed> $iterator
      */
+    #[DataProvider('getTestGetIteratorProvider')]
     public function testIterate(mixed $page, int $maxPerPage, \ArrayIterator $iterator): void
     {
         $paginator = $this->createPaginator($this->getDefaultOptions($page, $maxPerPage, $iterator));

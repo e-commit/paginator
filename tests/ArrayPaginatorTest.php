@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Ecommit\Paginator\Tests;
 
 use Ecommit\Paginator\ArrayPaginator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 use Symfony\Component\OptionsResolver\Exception\MissingOptionsException;
@@ -69,11 +70,10 @@ class ArrayPaginatorTest extends TestCase
     }
 
     /**
-     * @dataProvider getTestCountProvider
-     *
      * @param int<1, max>                                    $maxPerPage
      * @param \ArrayIterator<int|string, mixed>|array<mixed> $data
      */
+    #[DataProvider('getTestCountProvider')]
     public function testCount(mixed $page, int $maxPerPage, \ArrayIterator|array $data, int $expectedValue): void
     {
         $options = $this->getDefaultOptions($page, $maxPerPage, $data);
@@ -105,12 +105,11 @@ class ArrayPaginatorTest extends TestCase
     }
 
     /**
-     * @dataProvider getTestGetIteratorProvider
-     *
      * @param int<1, max>                                    $maxPerPage
      * @param \ArrayIterator<int|string, mixed>|array<mixed> $data
      * @param \ArrayIterator<int|string, mixed>              $expectedValue
      */
+    #[DataProvider('getTestGetIteratorProvider')]
     public function testGetIterator(mixed $page, int $maxPerPage, \ArrayIterator|array $data, \ArrayIterator $expectedValue): void
     {
         $options = $this->getDefaultOptions($page, $maxPerPage, $data);
@@ -142,13 +141,12 @@ class ArrayPaginatorTest extends TestCase
     }
 
     /**
-     * @dataProvider getTestCountWithCountProvider
-     *
      * @param int<1, max>                                    $maxPerPage
      * @param \ArrayIterator<int|string, mixed>|array<mixed> $data
      * @param \ArrayIterator<int|string, mixed>              $expectedIterator
      * @param int<0, max>                                    $count
      */
+    #[DataProvider('getTestCountWithCountProvider')]
     public function testWithCount(mixed $page, int $maxPerPage, \ArrayIterator|array $data, int $count, int $expectedCountPages, \ArrayIterator $expectedIterator): void
     {
         $options = $this->getDefaultOptions($page, $maxPerPage, $data);
