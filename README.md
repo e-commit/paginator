@@ -9,8 +9,11 @@ Create a paginator.
 To install paginator with Composer just run :
 
 ```bash
-$ composer require ecommit/paginator
+$ composer require e-commit/paginator
 ```
+
+> **_NOTE:_** Before version 1.5.0, this package was named `ecommit/paginator` (same code and PHP namespace): replace it
+> with `e-commit/paginator` in your `composer.json`.
 
 
 ## Usage ##

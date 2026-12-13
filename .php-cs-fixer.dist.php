@@ -1,7 +1,7 @@
 <?php
 
 $fileHeaderComment = <<<COMMENT
-This file is part of the ecommit/paginator package.
+This file is part of the e-commit/paginator package.
 
 (c) E-commit <contact@e-commit.fr>
 

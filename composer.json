@@ -1,5 +1,5 @@
 {
-    "name": "ecommit/paginator",
+    "name": "e-commit/paginator",
     "description": "Create a paginator.",
     "keywords": ["paginator", "array"],
     "type": "library",
@@ -19,6 +19,9 @@
     "require": {
         "php": "^8.2",
         "symfony/options-resolver": "^7.4|^8.1"
+    },
+    "replace": {
+        "ecommit/paginator": "self.version"
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.88",
